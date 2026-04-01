@@ -1,16 +1,42 @@
 import React from 'react'
+import {FaGithub, FaLinkedin} from "react-icons/fa"
+import {SiLeetcode} from "react-icons/si"
+import emailjs from '@emailjs/browser'
+import { useRef } from 'react'
 
 const Contactme = () => {
+  
+   const form = useRef();
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs
+      .sendForm(
+        "service_w8mp3hd",
+        "template_os2blqf",
+        form.current,
+        "lCChT0RypYRwE9l21"
+      )
+      .then(() => {
+        alert("Message Sent ✅");
+      })
+      .catch(() => {
+        alert("Error ❌");
+      });
+  };
+
   return (
-    <section className="py-16 px-8 bg-white text-center">
+    <section id='contact' className="py-16 px-8 bg-[#efd3d7] text-center text-red-900">
       
       <h2 className="text-3xl font-bold mb-6">Contact Me</h2>
 
-      <p className="text-gray-600 mb-6">
-        Feel free to reach out for collaborations or just a friendly hello 👋
+      <p className="text-red-400 mb-6">
+        Feel free to reach out for collaborations.
       </p>
 
       <div className="flex flex-col items-center gap-4">
+        <form ref={form} onSubmit={sendEmail} className='flex flex-col items-center gap-4'>
         
         <input
           type="text"
@@ -30,11 +56,27 @@ const Contactme = () => {
           rows="4"
         ></textarea>
 
-        <button className="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600">
+        <button className="bg-[#ffb3c6] text-red-900 px-6 py-2 rounded-lg hover:bg-[#ffe5ec]">
           Send Message
         </button>
-
+</form>
       </div>
+      
+      <div className="flex gap-9 text-2xl mt-6 ">
+
+  <a href="https://github.com/archi5git" target="_blank">
+    <FaGithub />
+  </a>
+
+  <a href="https://www.linkedin.com/in/archi-mishra-h5" target="_blank">
+    <FaLinkedin />
+  </a>
+
+  <a href="https://leetcode.com/u/archi5/" target="_blank">
+    <SiLeetcode />
+  </a>
+
+</div>
 
     </section>
   );
